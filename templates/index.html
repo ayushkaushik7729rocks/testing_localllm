@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI NSE Trading Terminal</title>
+
+    <link rel="stylesheet" href="../static/style.css">
+     
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- ========================= -->
+        <!-- Sidebar -->
+        <!-- ========================= -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <h1>AI Trader</h1>
+
+                <p>NSE Trading Terminal</p>
+
+            </div>
+
+            <div class="market-status">
+
+                <div class="status-dot"></div>
+
+                <span>Market Open</span>
+
+            </div>
+
+            <div class="watchlist-title">
+
+                Watchlist
+
+            </div>
+
+            <div id="watchlist">
+
+                <div class="stock-card active" data-symbol="RELIANCE-EQ">
+
+                    <div>
+
+                        <h3>RELIANCE</h3>
+
+                        <p class="stock-price">₹0.00</p>
+
+                    </div>
+
+                    <div class="signal stock-decision buy">
+
+                        BUY
+
+                    </div>
+
+                </div>
+
+                <div class="stock-card" data-symbol="TCS-EQ">
+
+                    <div>
+
+                        <h3>TCS</h3>
+
+                        <p class="stock-price">₹0.00</p>
+
+                    </div>
+
+                    <div class="signal stock-decision hold">
+
+                        HOLD
+
+                    </div>
+
+                </div>
+
+                <div class="stock-card" data-symbol="BEL-EQ">
+
+                    <div>
+
+                        <h3>BEL</h3>
+
+                        <p class="stock-price">₹0.00</p>
+
+                    </div>
+
+                    <div class="signal stock-decision sell">
+
+                        SELL
+
+                    </div>
+
+                </div>
+
+                <div class="stock-card" data-symbol="ICICIBANK-EQ">
+
+                    <div>
+
+                        <h3>ICICI BANK</h3>
+
+                        <p class="stock-price">₹0.00</p>
+
+                    </div>
+
+                    <div class="signal stock-decision sell">
+
+                        SELL
+
+                    </div>
+
+                </div>
+
+                <div class="stock-card" data-symbol="HDFCBANK-EQ">
+
+                    <div>
+
+                        <h3>HDFC BANK</h3>
+
+                        <p class="stock-price">₹0.00</p>
+
+                    </div>
+
+                    <div class="signal stock-decision sell">
+
+                        SELL
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- ========================= -->
+        <!-- Main Content -->
+        <!-- ========================= -->
+
+        <main class="main-content">
+
+            <!-- Header -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1 id="selectedStock">
+
+                        RELIANCE
+
+                    </h1>
+
+                    <p>
+
+                        AI Powered Trading Decision System
+
+                    </p>
+
+                </div>
+
+                <div class="top-right">
+
+                    <div id="clock">
+
+                        09:15:00
+
+                    </div>
+
+                    <div class="broker-status">
+
+                        Angel One Connected
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Price Cards -->
+
+            <section class="price-grid">
+
+                <div class="info-card">
+
+                    <h4>Current Price</h4>
+
+                    <h2 id="currentPrice">
+
+                        ₹0.00
+
+                    </h2>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h4>Decision</h4>
+
+                    <h2 id="decision">
+
+                        BUY
+
+                    </h2>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h4>Confidence</h4>
+
+                    <h2 id="confidence">
+
+                        0%
+
+                    </h2>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h4>Trend</h4>
+
+                    <h2 id="trend">
+
+                        Bullish
+
+                    </h2>
+
+                </div>
+
+            </section>
+
+            <!-- Risk Management -->
+
+            <section class="risk-grid">
+
+                <div class="risk-card">
+
+                    <h4>Entry</h4>
+
+                    <h3 id="entry">
+
+                        ₹0.00
+
+                    </h3>
+
+                </div>
+
+                <div class="risk-card">
+
+                    <h4>Stop Loss</h4>
+
+                    <h3 id="stoploss">
+
+                        ₹0.00
+
+                    </h3>
+
+                </div>
+
+                <div class="risk-card">
+
+                    <h4>Target</h4>
+
+                    <h3 id="target">
+
+                        ₹0.00
+
+                    </h3>
+
+                </div>
+
+                <div class="risk-card">
+
+                    <h4>Risk : Reward</h4>
+
+                    <h3 id="rr">
+
+                        1 : 2
+
+                    </h3>
+
+                </div>
+
+                <div class="risk-card">
+
+                    <h4>Quantity</h4>
+
+                    <h3 id="quantity">
+
+                        0
+
+                    </h3>
+
+                </div>
+
+            </section>
+
+            <!-- Chart -->
+
+            <section class="chart-section">
+
+                <div class="section-title">
+
+                    Live Chart
+
+                </div>
+
+                <div class="chart-placeholder">
+
+                    Trading Chart Will Be Displayed Here
+
+                </div>
+
+            </section>
+
+            <!-- Indicators -->
+
+            <section class="indicator-section">
+
+                <div class="section-title">
+
+                    Technical Indicators
+
+                </div>
+
+                <div class="indicator-grid">
+
+                    <div class="indicator">
+
+                        <span>RSI</span>
+
+                        <strong id="rsi">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="indicator">
+
+                        <span>MACD</span>
+
+                        <strong id="macd">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="indicator">
+
+                        <span>VWAP</span>
+
+                        <strong id="vwap">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="indicator">
+
+                        <span>ADX</span>
+
+                        <strong id="adx">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="indicator">
+
+                        <span>ATR</span>
+
+                        <strong id="atr">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="indicator">
+
+                        <span>MFI</span>
+
+                        <strong id="mfi">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="indicator">
+
+                        <span>CMF</span>
+
+                        <strong id="cmf">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="indicator">
+
+                        <span>Relative Volume</span>
+
+                        <strong id="rv">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- AI Reasoning -->
+
+            <section class="reason-section">
+
+                <div class="section-title">
+
+                    AI Trade Analysis
+
+                </div>
+
+                <ul id="reasonList">
+
+                    <li>Waiting for Analysis...</li>
+
+                </ul>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../static/script.js"></script>  
+</body>
+
+</html>
